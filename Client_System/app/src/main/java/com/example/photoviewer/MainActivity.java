@@ -196,6 +196,7 @@ public final class MainActivity extends Activity {
             status("");
             play.setEnabled(true);
             play.setOnClickListener(v -> play(event));
+            play(event);
         }, this::problem);
     }
 

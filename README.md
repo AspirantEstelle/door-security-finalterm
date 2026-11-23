@@ -53,7 +53,7 @@ $env:PHOTOBLOG_PASSWORD = $account.GetNetworkCredential().Password
 
 ## 3. Android에서 확인
 
-Android Studio에서 **Client_System**을 열고 Android 11 이상 기기 또는 에뮬레이터에서 실행합니다. 빌드에는 Android SDK 35와 JDK 17 이상이 필요합니다. 명령줄 빌드는 해당 폴더에서 `.\gradlew.bat assembleDebug`를 실행합니다.
+Android 11 이상 기기에서 실행합니다. 제공된 설치 파일은 `Client_System/door-events-debug.apk`이며, USB 디버깅으로 연결한 기기에는 `adb install -r door-events-debug.apk`로 설치할 수 있습니다. 소스에서 다시 빌드하려면 Android Studio에서 **Client_System**을 엽니다. 빌드에는 Android SDK 35와 JDK 17 이상이 필요하며, 명령줄에서는 해당 폴더에서 `.\gradlew.bat assembleDebug`를 실행합니다.
 
 | 접속 환경 | 로그인 화면에 입력할 서버 주소 |
 |---|---|
@@ -61,7 +61,7 @@ Android Studio에서 **Client_System**을 열고 Android 11 이상 기기 또는
 | USB 디버깅으로 연결한 기기에서 PC 서버에 접속 | PC에서 `adb reverse tcp:8000 tcp:8000` 실행 후 `http://127.0.0.1:8000` |
 | 배포 서버 | 실제 서비스의 `https://` 주소 |
 
-로그인 → **전체** 또는 **10초 이상 감지** → 사건의 사진 → **영상 재생** 순서로 확인합니다. 필터는 정수 밀리초로 저장한 누적 감지 시간을 비교합니다. 웹과 앱에서 같은 제목·최초 감지 시각으로 사건을 찾을 수 있습니다.
+로그인한 뒤 **전체** 또는 **10초 이상 감지**를 선택합니다. 사진을 누르면 사건 상세가 열리고 그 영상이 재생됩니다. **다시 재생**으로 처음부터 볼 수 있습니다. 필터는 정수 밀리초로 저장한 누적 감지 시간을 비교합니다. 웹과 앱에서 같은 제목·최초 감지 시각으로 사건을 찾을 수 있습니다.
 
 ## 구조와 테스트
 

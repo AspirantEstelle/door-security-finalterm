@@ -12,7 +12,7 @@
             android:paddingVertical="8dp" />
         <ImageView android:id="@+id/photo" android:layout_width="match_parent" android:layout_height="176dp"
             android:background="#DFE9E5" android:scaleType="fitCenter" android:contentDescription="사건 대표 사진" />
-        <Button android:id="@+id/play" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="영상 재생" />
+        <Button android:id="@+id/play" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="다시 재생" />
         <VideoView android:id="@+id/video" android:layout_width="match_parent" android:layout_height="220dp"
             android:visibility="gone" android:contentDescription="사건 영상" />
         <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
