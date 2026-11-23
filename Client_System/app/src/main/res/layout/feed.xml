@@ -1,0 +1,19 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="16dp">
+    <TextView style="@style/Heading" android:text="방문 기록" />
+    <TextView android:id="@+id/account_label" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="end">
+        <Button android:id="@+id/refresh" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="새로고침" />
+        <Button android:id="@+id/logout" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="로그아웃" />
+    </LinearLayout>
+    <RadioGroup android:id="@+id/filters" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <RadioButton android:id="@+id/all" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="전체" />
+        <RadioButton android:id="@+id/long_events" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="10초 이상 감지" />
+    </RadioGroup>
+    <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingVertical="6dp" android:accessibilityLiveRegion="polite" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/events" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" />
+</LinearLayout>

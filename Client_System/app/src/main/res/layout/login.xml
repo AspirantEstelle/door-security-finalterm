@@ -1,0 +1,17 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        <TextView style="@style/Heading" android:text="방문 기록 로그인" />
+        <EditText android:id="@+id/server" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:hint="서버 주소" android:inputType="textUri" android:singleLine="true" />
+        <EditText android:id="@+id/account" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="사용자 이름" android:inputType="text" android:singleLine="true" android:saveEnabled="false" />
+        <EditText android:id="@+id/password" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="비밀번호" android:inputType="textPassword" android:singleLine="true" android:saveEnabled="false" />
+        <Button android:id="@+id/login" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="로그인" />
+        <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite" />
+    </LinearLayout>
+</ScrollView>

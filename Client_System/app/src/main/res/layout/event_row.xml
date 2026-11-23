@@ -1,0 +1,12 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="100dp"
+    android:paddingVertical="8dp" android:background="?android:attr/selectableItemBackground" android:gravity="center_vertical">
+    <ImageView android:id="@+id/photo" android:layout_width="108dp" android:layout_height="82dp"
+        android:background="#DFE9E5" android:scaleType="centerCrop" android:contentDescription="사건 대표 사진" />
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingStart="12dp" android:paddingEnd="0dp">
+        <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="#172F2B" android:textStyle="bold" android:textSize="17sp" />
+        <TextView android:id="@+id/summary" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+</LinearLayout>
