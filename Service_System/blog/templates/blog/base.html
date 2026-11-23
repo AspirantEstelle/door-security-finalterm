@@ -1,0 +1,27 @@
+{% load static %}
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}방범 카메라{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'blog/site.css' %}">
+</head>
+<body>
+<header>
+    <a class="brand" href="{% url 'events:list' %}">방범 카메라</a>
+    <nav aria-label="주 메뉴">
+        <a href="{% url 'events:list' %}">내 사건</a>
+        <a href="{% url 'post_list' %}">공개 사진</a>
+        {% if user.is_authenticated %}
+        <a href="{% url 'post_new' %}">사진 게시</a>
+        <span>{{ user.get_username }}</span>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>로그아웃</button></form>
+        {% else %}
+        <a href="{% url 'login' %}">로그인</a>
+        {% endif %}
+    </nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

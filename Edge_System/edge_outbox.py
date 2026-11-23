@@ -115,14 +115,14 @@ class Outbox:
                 if done:
                     self.cleanup(folder.name)
 
-    def claim(self):
+    def claim(self, *, due_before=None):
         now = time.time()
         with self.db() as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("""
                 SELECT * FROM events WHERE state IN ('pending','inflight') AND due<=?
                 ORDER BY rowid LIMIT 1
-            """, (now,)).fetchone()
+            """, (now if due_before is None else due_before,)).fetchone()
             if row is None:
                 return None
             claim = dict(row, lease=str(uuid.uuid4()), attempts=row["attempts"] + 1)
@@ -191,10 +191,10 @@ class Uploader:
             self.token = None
         return response, True
 
-    def flush_once(self):
-        item = self.outbox.claim()
+    def flush_once(self, *, due_before=None):
+        item = self.outbox.claim(due_before=due_before)
         if item is None:
-            return False
+            return None
         try:
             response, submitted = self._send(item)
             status = response.status_code
@@ -216,7 +216,14 @@ class Uploader:
         self.outbox.finish(item, state, "" if state == "sent" else error)
         LOG.info("%s account=%s title=%s event=%s result=%s", state.upper(), self.outbox.username,
                  item["title"], item["event_id"], error)
-        return True
+        return state
+
+    def drain(self):
+        # Try each currently due event once. Leave the remaining backlog on
+        # disk when the connection fails instead of keeping capture shutdown busy.
+        cutoff = time.time()
+        while self.flush_once(due_before=cutoff) in {"sent", "expired", "failed"}:
+            pass
 
 
 class UploadWorker:
@@ -246,8 +253,7 @@ def main():
         sender = Uploader(box, os.getenv("PHOTOBLOG_PASSWORD"))
         if args.command == "retry":
             box.retry()
-        while sender.flush_once():
-            pass
+        sender.drain()
     print(json.dumps(box.status(), ensure_ascii=False, indent=2))
 
 

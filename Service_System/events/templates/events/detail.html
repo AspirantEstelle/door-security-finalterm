@@ -1,0 +1,13 @@
+{% extends 'blog/base.html' %}
+{% block content %}
+<article class="detail">
+  <a href="{% url 'events:list' %}">내 방범 기록</a>
+  <h1>{{ event.title }}</h1>
+  <p>{{ event.zone_name }} · {{ event.target_class }}</p>
+  <p>최초 감지 {{ event.first_detected_at|date:"Y-m-d H:i:s T" }} · 게시 {{ event.registered_at|date:"Y-m-d H:i:s T" }}</p>
+  <p>누적 감지 {{ event.detected_ms }} ms · 영상 길이 {{ event.clip_duration_ms }} ms</p>
+  <video style="width:100%" controls preload="metadata" playsinline
+         poster="{% url 'events:thumbnail' event.key.event_id %}"
+         src="{% url 'events:clip' event.key.event_id %}"></video>
+</article>
+{% endblock %}

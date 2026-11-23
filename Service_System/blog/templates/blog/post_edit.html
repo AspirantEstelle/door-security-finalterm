@@ -1,0 +1,9 @@
+{% extends 'blog/base.html' %}
+{% block content %}
+<h1>{% if form.instance.pk %}공개 사진 수정{% else %}공개 사진 게시{% endif %}</h1>
+<form method="post" enctype="multipart/form-data" class="editor">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">저장</button>
+</form>
+{% endblock %}

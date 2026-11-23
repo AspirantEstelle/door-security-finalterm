@@ -1,0 +1,44 @@
+:root {
+    font: 16px/1.55 "Malgun Gothic", system-ui, sans-serif;
+    color: #182b42;
+    background: #f5f7fa;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header, nav, .search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+header {
+    justify-content: space-between;
+    padding: 1rem max(5vw, 1rem);
+    background: #183849;
+    color: white;
+}
+header a { color: inherit; }
+header form { margin: 0; }
+.brand { font-size: 1.35rem; font-weight: 700; text-decoration: none; }
+main { max-width: 68rem; margin: 2rem auto; padding: 0 1rem; }
+a { color: #165d75; }
+button, .button {
+    padding: .55rem .95rem;
+    font: inherit;
+    color: white;
+    background: #246b72;
+    border: 0;
+    border-radius: .35rem;
+    cursor: pointer;
+}
+input, textarea { padding: .5rem; max-width: 100%; font: inherit; }
+.search { margin: 1rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1rem; }
+.card, .editor { border: 1px solid #d7dee4; border-radius: .6rem; background: white; overflow: hidden; }
+.body, .editor { padding: 1rem; }
+.editor { max-width: 42rem; }
+.editor input:not([type='checkbox']), .editor textarea { display: block; width: 100%; }
+.card img { display: block; width: 100%; height: 13rem; object-fit: contain; }
+.detail img, video { width: 100%; height: auto; max-height: 65vh; object-fit: contain; }
+.muted, .tag { color: #4b6371; }
+.errorlist { color: #992434; }

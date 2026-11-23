@@ -1,0 +1,20 @@
+{% extends 'blog/base.html' %}
+{% block content %}
+<h1>내 방범 기록</h1>
+<div class="grid">
+  {% for event in events %}
+    <article class="card">
+      <a href="{% url 'events:web-detail' event.key.event_id %}">
+        <img src="{% url 'events:thumbnail' event.key.event_id %}" alt="{{ event.title }} 대표 사진" loading="lazy">
+      </a>
+      <div class="body">
+        <h2><a href="{% url 'events:web-detail' event.key.event_id %}">{{ event.title }}</a></h2>
+        <p>{{ event.zone_name }} · {{ event.target_class }}</p>
+        <p class="muted">최초 감지 {{ event.first_detected_at|date:"Y-m-d H:i:s T" }}</p>
+      </div>
+    </article>
+  {% empty %}
+    <p>아직 등록된 방범 기록이 없습니다.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'blog/base.html' %}
+{% block title %}공개 사진{% endblock %}
+{% block content %}
+<h1>공개 사진</h1>
+<form class="search">
+    <input name="q" value="{{ query }}" placeholder="제목 또는 내용" aria-label="검색어">
+    <button>검색</button>
+    {% if query %}<a href="{% url 'post_list' %}">검색 초기화</a>{% endif %}
+</form>
+<div class="grid">
+    {% for post in posts %}
+    <article class="card">
+        <a href="{% url 'post_detail' post.pk %}">
+            {% if post.image %}<img src="{{ post.image.url }}" alt="{{ post.title }}">{% endif %}
+        </a>
+        <div class="body">
+            <h2><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h2>
+            <p class="muted">{{ post.author.username }} · {{ post.published_date|date:'Y.m.d H:i' }}</p>
+            <p>{{ post.text|truncatechars:110 }}</p>
+        </div>
+    </article>
+    {% empty %}<p>표시할 사진이 없습니다.</p>{% endfor %}
+</div>
+{% endblock %}
