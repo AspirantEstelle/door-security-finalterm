@@ -170,8 +170,7 @@ def run(args):
     # Include the final EOF/toggle event of a short recording, even if the
     # background poll hadn't seen it. Later retries remain durable.
     if sender:
-        while sender.flush_once():
-            pass
+        sender.drain()
 
 
 def main():
