@@ -16,6 +16,7 @@ staticfiles/
 .outbox/
 outbox/
 edge-data/
+Edge_System/state/
 *.pt
 *.apk
 .coverage
