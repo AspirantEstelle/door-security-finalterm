@@ -143,7 +143,13 @@ def run(args):
                     recorder.feed(timestamp, frame, detected)
                 if args.view:
                     # Draw status on a separate preview so toggling cannot mutate buffered images.
-                    preview = frame.copy()
+                    height, width = frame.shape[:2]
+                    if max(height, width) > 960:
+                        scale = 960 / max(height, width)
+                        preview = cv2.resize(frame, (round(width * scale), round(height * scale)),
+                                             interpolation=cv2.INTER_AREA)
+                    else:
+                        preview = frame.copy()
                     label = ("ARMED" if armed else "OFF") + "  |  Space: toggle    Q: quit"
                     cv2.putText(preview, label, (10, 25), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
                     cv2.imshow("Intrusion monitor", preview)
@@ -179,7 +185,7 @@ def main():
     parser.add_argument("--weights", type=Path, default=ROOT / "yolov5s.pt")
     parser.add_argument("--device", default="", help="cpu, 0 for first CUDA device, or empty for auto")
     parser.add_argument("--confidence", type=float, default=0.25)
-    parser.add_argument("--zone", type=float, nargs=4, default=(0.2, 0.1, 0.85, 0.95),
+    parser.add_argument("--zone", type=float, nargs=4, default=(0.2, 0.1, 0.85, 1.0),
                         metavar=("LEFT", "TOP", "RIGHT", "BOTTOM"), help="Normalized rectangle from 0 to 1")
     parser.add_argument("--zone-name", default="방문 주변")
     parser.add_argument("--target", default="person")

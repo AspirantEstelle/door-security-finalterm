@@ -23,12 +23,29 @@ def unpack_frame(data):
     return frame
 
 
+MAX_CLIP_EDGE = 1280
+
+
+def _clip_dimensions(width, height, max_edge):
+    if max_edge and max(width, height) > max_edge:
+        scale = max_edge / max(width, height)
+        width = max(2, int(round(width * scale)) // 2 * 2)
+        height = max(2, int(round(height * scale)) // 2 * 2)
+    else:
+        width += width % 2
+        height += height % 2
+    return width, height
+
+
 class MediaWriter:
-    def __init__(self, stage_dir, fps):
+    def __init__(self, stage_dir, fps, *, max_edge=MAX_CLIP_EDGE):
         if not math.isfinite(fps) or fps <= 0:
             raise ValueError("The video frame rate must be positive and finite.")
+        if max_edge is not None and max_edge < 2:
+            raise ValueError("max_edge must be at least 2 pixels or None.")
         # Use a whole output rate supported by both encoders. Input timestamps can be fractional-rate.
         self.fps = max(1, round(fps))
+        self.max_edge = max_edge
         self.directory = Path(stage_dir)
         self.directory.mkdir(parents=True, exist_ok=True)
         self.clip = self.directory / "clip.mp4"
@@ -38,6 +55,7 @@ class MediaWriter:
         self._encode = None
         self._close = None
         self._shape = None
+        self._out_size = None
         self._pending_frame = None
         self._start_ms = None
         self._frame_count = 0
@@ -46,24 +64,33 @@ class MediaWriter:
         self.thumbnail.write_bytes(pack_frame(frame, quality=92))
 
     def _open(self, size):
-        if sys.platform == "win32":
-            writer = cv2.VideoWriter(str(self.clip), cv2.CAP_MSMF,
-                                     cv2.VideoWriter_fourcc(*"H264"), self.fps, size)
-            if writer.isOpened():
-                self._encode = writer.write
-                self._close = writer.release
-                return
-            writer.release()
-        import imageio_ffmpeg
+        try:
+            import imageio_ffmpeg
 
-        encoder = imageio_ffmpeg.write_frames(
-            str(self.clip), size, pix_fmt_in="bgr24", pix_fmt_out="yuv420p",
-            fps=self.fps, codec="libx264", macro_block_size=1,
-            output_params=["-profile:v", "baseline", "-movflags", "+faststart"],
-        )
-        encoder.send(None)
-        self._encode = encoder.send
-        self._close = encoder.close
+            # Prefer libx264 with CRF + faststart over Windows MSMF, which
+            # writes high-bitrate (~58 Mbps) clips with moov at the end.
+            encoder = imageio_ffmpeg.write_frames(
+                str(self.clip), size, pix_fmt_in="bgr24", pix_fmt_out="yuv420p",
+                fps=self.fps, quality=None, codec="libx264", macro_block_size=1,
+                output_params=[
+                    "-profile:v", "baseline", "-preset", "veryfast",
+                    "-crf", "26", "-movflags", "+faststart",
+                ],
+            )
+            encoder.send(None)
+            self._encode = encoder.send
+            self._close = encoder.close
+            return
+        except ImportError:
+            if sys.platform != "win32":
+                raise
+        writer = cv2.VideoWriter(str(self.clip), cv2.CAP_MSMF,
+                                 cv2.VideoWriter_fourcc(*"H264"), self.fps, size)
+        if not writer.isOpened():
+            writer.release()
+            raise OSError("Could not open an H.264 video encoder.")
+        self._encode = writer.write
+        self._close = writer.release
 
     def write(self, frame, timestamp_ms):
         if frame.dtype != np.uint8 or frame.ndim != 3 or frame.shape[2] != 3:
@@ -72,13 +99,18 @@ class MediaWriter:
             self._start_ms = timestamp_ms
             self._shape = frame.shape
             height, width = frame.shape[:2]
-            self._open((width + width % 2, height + height % 2))
+            self._out_size = _clip_dimensions(width, height, self.max_edge)
+            self._open(self._out_size)
         elif frame.shape != self._shape:
             raise ValueError("Frame dimensions changed during an event.")
         self._flush_until(timestamp_ms)
         height, width = frame.shape[:2]
-        if height % 2 or width % 2:
-            frame = cv2.copyMakeBorder(frame, 0, height % 2, 0, width % 2, cv2.BORDER_REPLICATE)
+        out_w, out_h = self._out_size
+        if (width, height) != (out_w, out_h):
+            if out_w >= width and out_h >= height:
+                frame = cv2.copyMakeBorder(frame, 0, out_h - height, 0, out_w - width, cv2.BORDER_REPLICATE)
+            else:
+                frame = cv2.resize(frame, (out_w, out_h), interpolation=cv2.INTER_AREA)
         self._pending_frame = np.ascontiguousarray(frame)
 
     def _flush_until(self, end_ms):

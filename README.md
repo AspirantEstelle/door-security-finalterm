@@ -32,15 +32,15 @@ $env:PHOTOBLOG_SERVER = 'http://127.0.0.1:8000'
 $account = Get-Credential -Message 'Django에 만든 사용자 이름과 비밀번호를 입력하세요'
 $env:PHOTOBLOG_USERNAME = $account.UserName
 $env:PHOTOBLOG_PASSWORD = $account.GetNetworkCredential().Password
-.\.venv\Scripts\python detect_intrusion.py --source 0 --view --start-disarmed --zone 0.2 0.1 0.85 0.95
+.\.venv\Scripts\python detect_intrusion.py --source 0 --view --start-disarmed --zone 0.2 0.1 0.85 1.0
 ```
 
-미리보기에서 사각형이 출입구를 덮는지 확인하고 **Space**로 방범 모드를 켭니다. 다시 누르면 현재 사건을 마감합니다. **Q** 또는 **Esc**로 종료합니다. `--zone`은 영상 너비·높이를 1로 본 **왼쪽, 위, 오른쪽, 아래** 좌표입니다. 발밑 점이 경계에 닿으면 구역에 들어온 것으로 판정합니다. 기본 대상은 `person`이며 `--target`, `--zone-name`, `--title-prefix`로 대상·구역명·제목 접두사를 바꿀 수 있습니다.
+미리보기에서 사각형이 출입구를 덮는지 확인하고 **Space**로 방범 모드를 켭니다. 다시 누르면 현재 사건을 마감합니다. **Q** 또는 **Esc**로 종료합니다. `--zone`은 영상 너비·높이를 1로 본 **왼쪽, 위, 오른쪽, 아래** 좌표입니다. 발밑 점이 경계에 닿으면 구역에 들어온 것으로 판정하므로, 발이 화면 맨 아래에 걸쳐 찍히는 구도에서는 아래 좌표를 `1.0`으로 둡니다. 기본 대상은 `person`이며 `--target`, `--zone-name`, `--title-prefix`로 대상·구역명·제목 접두사를 바꿀 수 있습니다.
 
 웹캠 없이 같은 입력을 반복할 수 있습니다. 아래 파일 경로와 촬영 시작 시각을 실제 값으로 바꿉니다. `--recorded-at`을 생략하면 실행 시각을 영상의 시작 시각으로 사용합니다.
 
 ```powershell
-.\.venv\Scripts\python detect_intrusion.py --source .\door.mp4 --recorded-at 2026-11-23T10:00:00+09:00 --zone 0.2 0.1 0.85 0.95
+.\.venv\Scripts\python detect_intrusion.py --source .\door.mp4 --recorded-at 2026-11-23T10:00:00+09:00 --zone 0.2 0.1 0.85 1.0
 ```
 
 서버 없이 녹화하려면 같은 명령에 `--queue-only`를 붙입니다. 서버 주소와 사용자 이름으로 대기열을 구분하므로 나중에 같은 값으로 전송해야 합니다. `status`로 상태를 확인하고 `drain`으로 전송 시각이 된 항목을 보냅니다. 로그인 정보 등을 수정한 뒤 즉시 다시 시도하려면 `retry`를 사용합니다.
