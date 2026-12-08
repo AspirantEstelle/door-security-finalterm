@@ -1,0 +1,9 @@
+서비스 URL: https://gyusik.pythonanywhere.com
+소스코드 Git 주소: https://github.com/AspirantEstelle/door-security-finalterm
+
+[조회용 계정 (채점 종료일까지 유지, 일반 비-스태프 계정)]
+로그인 페이지: https://gyusik.pythonanywhere.com/events/
+Android 앱 서버 주소: https://gyusik.pythonanywhere.com
+사용자 이름: doorviewer
+비밀번호: Door12ac56ec!
+보관 기간(EVENT_RETENTION_DAYS): 30일

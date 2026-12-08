@@ -5,7 +5,6 @@ __pycache__/
 .env.*
 .demo-credentials.json
 private-settings.json
-url.txt
 *.sqlite3*
 *.db
 *.db-*
